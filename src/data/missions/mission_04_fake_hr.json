@@ -1,0 +1,107 @@
+{
+  "id": "mission_04_fake_hr",
+  "title": "First Day, Fake HR",
+  "skillFocus": "Portal phishing and HR impersonation",
+  "location": "office",
+  "trigger": "work_pc_email",
+  "requires": ["mission_01_resume", "mission_02_offer", "mission_03_fee"],
+  "briefing": {
+    "speaker": "Work Email",
+    "text": "A message claims HR needs an urgent password reset on your first day. Inspect the sender and link before responding."
+  },
+  "incident": {
+    "type": "email",
+    "from": "uzmaa.hr@orion-stak.example",
+    "subject": "Urgent HR Portal Password Reset",
+    "body": "Welcome to Orion Stack. Reset your HR portal password immediately or your onboarding will be delayed.",
+    "linkPreview": "http://orion-stack-hr-login.example"
+  },
+  "evidenceItems": [
+    {
+      "id": "hr_sender_misspelled",
+      "title": "Sender address is slightly misspelled",
+      "description": "The sender name resembles HR but the address has subtle spelling differences."
+    },
+    {
+      "id": "hr_url_not_official",
+      "title": "Login URL is not official Orion Stack domain",
+      "description": "The link points to a non-official portal domain."
+    },
+    {
+      "id": "hr_urgent_password_reset",
+      "title": "Email asks for urgent password reset",
+      "description": "Urgent credential requests are a common phishing pressure tactic."
+    },
+    {
+      "id": "hr_not_mentioned_orientation",
+      "title": "HR did not mention this during orientation",
+      "description": "The reset request conflicts with the onboarding information already given."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Report email to Uzma or IT",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Click link and submit credentials",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "fake_hr_reported": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "uzma": 5,
+        "itSecurity": 6,
+        "overallTrust": 4
+      },
+      "skillStats": {
+        "phishing": 10,
+        "verification": 8,
+        "professionalism": 4
+      },
+      "hudMessage": "You reported the fake HR email to the right people."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "submitted_credentials_fake_hr": true,
+        "account_compromise_risk": true
+      },
+      "stressChange": 25,
+      "focusChange": -10,
+      "moneyChange": 0,
+      "reputation": {
+        "uzma": -4,
+        "itSecurity": -6,
+        "overallTrust": -6
+      },
+      "skillStats": {
+        "phishing": -8,
+        "verification": -6,
+        "professionalism": -3
+      },
+      "delayedConsequence": {
+        "id": "missing_files_after_fake_hr",
+        "delayDays": 1,
+        "time": "12:00",
+        "message": "A missing files warning appears after the fake HR credential submission.",
+        "focusChange": -10,
+        "stressChange": 12
+      },
+      "hudMessage": "Submitting credentials to a fake portal created an account compromise risk."
+    }
+  },
+  "debrief": {
+    "speaker": "IT Security",
+    "safeText": "Good report. IT confirms this was a phishing email. Bilal says he almost clicked it too, which shows why reporting helps everyone.",
+    "unsafeText": "IT warns this was a fake HR portal. Bilal says he almost clicked it too, but submitting credentials means the account now needs urgent review."
+  }
+}

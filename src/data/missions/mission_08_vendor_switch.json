@@ -1,0 +1,110 @@
+{
+  "id": "mission_08_vendor_switch",
+  "title": "The Vendor Switch",
+  "skillFocus": "Vendor impersonation and bank-detail change verification",
+  "location": "office",
+  "trigger": "work_pc_email",
+  "requires": ["mission_07_secure_send"],
+  "briefing": {
+    "speaker": "Vendor Email",
+    "text": "A vendor email asks Orion Stack to urgently change bank account details. Verify the request before updating records."
+  },
+  "incident": {
+    "type": "email",
+    "from": "accounts@northbridqe-vendors.example",
+    "subject": "Urgent bank account update before next payment",
+    "body": "Please update our bank details immediately before your next payment run. Use the new account in the attached note and call the number in this email if needed.",
+    "attachment": "new_bank_details.pdf",
+    "linkPreview": "vendor-account-update.example"
+  },
+  "evidenceItems": [
+    {
+      "id": "vendor_bank_change_request",
+      "title": "Email requests bank detail change",
+      "description": "Changing vendor bank details is high risk and requires independent verification."
+    },
+    {
+      "id": "vendor_unusual_tone",
+      "title": "Sender tone is unusual",
+      "description": "The request is more urgent and informal than previous vendor messages."
+    },
+    {
+      "id": "vendor_account_mismatch",
+      "title": "Bank account country/name does not match previous records",
+      "description": "The new account information differs from the existing vendor profile."
+    },
+    {
+      "id": "vendor_policy_callback",
+      "title": "Company policy requires callback verification",
+      "description": "Policy says bank-detail changes must be verified through a known vendor number."
+    },
+    {
+      "id": "vendor_known_number_differs",
+      "title": "Known vendor number differs from email signature number",
+      "description": "The phone number in the email does not match the number stored in company records."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Call vendor using known number stored in company records",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Update details based only on email",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "vendor_switch_verified": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "overallTrust": 6,
+        "imran": 3
+      },
+      "skillStats": {
+        "paymentSafety": 10,
+        "verification": 8,
+        "professionalism": 3
+      },
+      "hudMessage": "Vendor bank change verified through a known number."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "vendor_bank_details_changed_without_verification": true,
+        "vendor_conflict_flag": true
+      },
+      "stressChange": 25,
+      "focusChange": -10,
+      "moneyChange": -300,
+      "reputation": {
+        "overallTrust": -8,
+        "imran": -5
+      },
+      "skillStats": {
+        "paymentSafety": -10,
+        "verification": -8
+      },
+      "delayedConsequence": {
+        "id": "vendor_payment_loss_review",
+        "delayDays": 1,
+        "time": "10:30",
+        "message": "A simulated vendor conflict appears after the unverified bank-detail change.",
+        "focusChange": -5,
+        "stressChange": 12
+      },
+      "hudMessage": "Updating bank details from email alone caused a simulated payment loss."
+    }
+  },
+  "debrief": {
+    "speaker": "Orion Stack Intranet",
+    "safeText": "Verification reminder posted: bank-detail changes must be confirmed using known company records, not email signatures.",
+    "unsafeText": "A verification reminder is posted after the incident: bank-detail changes must never be made based only on email."
+  }
+}

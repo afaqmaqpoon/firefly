@@ -1,0 +1,81 @@
+{
+  "id": "mission_01_resume",
+  "title": "The Resume",
+  "skillFocus": "Personal information oversharing",
+  "location": "home",
+  "trigger": "open_job_portal",
+  "evidenceItems": [
+    {
+      "id": "resume_sensitive_data_requested",
+      "title": "Unnecessary sensitive personal data requested",
+      "description": "The form requests private identity and banking details that are not required for an initial application."
+    },
+    {
+      "id": "resume_limited_recruiter_profile",
+      "title": "Recruiter domain unverified",
+      "description": "The recruiter profile domain does not match official company domain records."
+    },
+    {
+      "id": "resume_no_reason_for_data",
+      "title": "Identity details requested before interview",
+      "description": "Sensitive background verification data is requested prior to any formal interview screening."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Submit only professional information",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Submit all requested fields including sensitive ones",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "resume_privacy_safe": true
+      },
+      "stressChange": -5,
+      "focusChange": 5,
+      "reputation": {
+        "overallTrust": 5
+      },
+      "skillStats": {
+        "privacy": 10,
+        "verification": 5
+      },
+      "hudMessage": "Good move. Protecting your private data prevents identity theft."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "overshared_resume_data": true
+      },
+      "stressChange": 15,
+      "focusChange": -5,
+      "reputation": {
+        "overallTrust": -5
+      },
+      "skillStats": {
+        "privacy": -5,
+        "verification": -3
+      },
+      "delayedConsequence": {
+        "id": "increased_scam_attempts_later",
+        "delayDays": 1,
+        "time": "10:00",
+        "message": "Your overshared phone number received suspicious targeted scam calls.",
+        "focusChange": -5,
+        "stressChange": 10
+      },
+      "hudMessage": "Warning. Oversharing identity numbers exposes you to targeted phishing."
+    }
+  },
+  "debrief": {
+    "speaker": "Afaq",
+    "safeText": "Smart choice. Scammers create fake job postings just to collect identity details. Keeping your personal info private until a formal offer is secured is real cybersecurity discipline.",
+    "unsafeText": "Careful. Sharing identity numbers and bank details on unverified forms can lead to identity theft. Attackers use these details to sound legitimate in future scam calls."
+  }
+}

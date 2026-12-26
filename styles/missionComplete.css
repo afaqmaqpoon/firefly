@@ -1,0 +1,134 @@
+.mission-complete-overlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 9;
+  transform: translate(-50%, -48%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.mission-complete-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.mission-complete-panel {
+  width: min(460px, calc(100vw - 48px));
+  animation: missionPanelIn 180ms ease;
+}
+
+.mission-complete-panel h2,
+.mission-complete-panel h3 {
+  margin: 0 0 10px;
+}
+
+.mission-complete-safe .mission-complete-panel {
+  border-color: rgba(103, 215, 160, 0.75);
+  box-shadow: 0 16px 44px rgba(45, 212, 139, 0.18);
+}
+
+.mission-complete-unsafe .mission-complete-panel {
+  border-color: rgba(255, 111, 111, 0.75);
+  box-shadow: 0 16px 44px rgba(255, 111, 111, 0.18);
+}
+
+.mission-complete-partial .mission-complete-panel {
+  border-color: rgba(255, 209, 102, 0.75);
+  box-shadow: 0 16px 44px rgba(255, 209, 102, 0.16);
+}
+
+@keyframes missionPanelIn {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+/* FIREFLY MISSION OUTCOMES */
+
+.mission-complete-overlay {
+  inset: 0;
+  left: 0;
+  top: 0;
+  z-index: 1300;
+
+  display: grid;
+  place-items: center;
+  transform: none;
+
+  background: rgba(3, 9, 19, 0.73);
+  backdrop-filter: blur(7px);
+}
+
+.mission-complete-overlay.visible {
+  transform: none;
+}
+
+.mission-complete-panel {
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 27px 32px;
+
+  border: 1px solid var(--ff-state-color, #35d9ff);
+  border-radius: 7px;
+
+  background: linear-gradient(
+    145deg,
+    #102338,
+    #080f1d
+  );
+
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.75),
+    0 0 32px var(--ff-state-glow, rgba(22, 181, 244, 0.19));
+}
+
+.mission-complete-safe .mission-complete-panel {
+  --ff-state-color: #58e8bf;
+  --ff-state-glow: rgba(45, 223, 180, 0.17);
+}
+
+.mission-complete-unsafe .mission-complete-panel {
+  --ff-state-color: #ff4057;
+  --ff-state-glow: rgba(255, 31, 64, 0.26);
+}
+
+.mission-complete-partial .mission-complete-panel {
+  --ff-state-color: #f6ce67;
+  --ff-state-glow: rgba(245, 190, 40, 0.12);
+}
+
+.mission-complete-panel h2 {
+  color: var(--ff-state-color, #35d9ff);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mission-complete-panel h3 {
+  color: #eaf6ff;
+  font-size: 18px;
+}
+
+.mission-complete-panel p {
+  line-height: 1.6;
+  color: #bed2e2;
+}
+
+.mission-complete-panel p strong {
+  color: #f1f9ff;
+}
+
+.mission-complete-panel button {
+  min-width: 160px;
+  margin-top: 12px;
+}
+
+.mission-complete-panel button[data-mission-complete-close] {
+  border-color: var(--ff-state-color, #35d9ff);
+}

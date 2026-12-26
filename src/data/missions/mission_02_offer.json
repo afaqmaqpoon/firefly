@@ -1,0 +1,105 @@
+
+{
+  "id": "mission_02_offer",
+  "title": "A Message from Recruitment",
+  "skillFocus": "Fake job offer attachments and domain inspection",
+  "location": "home",
+  "trigger": "personal_pc_email",
+  "requires": [
+    "mission_01_resume"
+  ],
+  "briefing": {
+    "speaker": "Personal Email Client",
+    "text": "A message about your application has arrived. Read it carefully and choose what to do next."
+  },
+  "incident": {
+    "type": "email",
+    "from": "sarah.ahmed@orionstack-careers.com",
+    "subject": "Congratulations: Job Offer from Orion Stack",
+    "body": "A recruitment message offers a $180,000 salary with a seven-day start date and asks you to open Offer_Letter_OrionStack.zip.",
+    "attachment": "Offer_Letter_OrionStack.zip",
+    "linkPreview": "https://orionstack-careers.com/confirm-offer"
+  },
+  "evidenceItems": [
+    {
+      "id": "offer_sender_domain_mismatch",
+      "title": "Unverified recruitment domain",
+      "description": "The sender uses orionstack-careers.com rather than the official orionstack.com domain."
+    },
+    {
+      "id": "offer_zip_attachment",
+      "title": "Unexpected ZIP attachment",
+      "description": "The message contains an unsolicited ZIP archive, which can conceal executable malware."
+    },
+    {
+      "id": "offer_unusually_high_salary",
+      "title": "Offer without an interview",
+      "description": "The salary and immediate start date appear without a completed interview process."
+    },
+    {
+      "id": "offer_urgency_language",
+      "title": "Pressure to respond quickly",
+      "description": "The message asks for an urgent response because other candidates are waiting."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Verify with the official company contact and report the email",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Open the attached offer letter",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "fake_offer_verified": true
+      },
+      "stressChange": -5,
+      "focusChange": 5,
+      "moneyChange": 0,
+      "reputation": {
+        "overallTrust": 5,
+        "mentor": 3
+      },
+      "skillStats": {
+        "phishing": 10,
+        "verification": 8
+      },
+      "hudMessage": "You checked the recruitment message through an independent contact method."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "opened_fake_offer_attachment": true
+      },
+      "stressChange": 15,
+      "focusChange": -5,
+      "moneyChange": -200,
+      "reputation": {
+        "overallTrust": -5
+      },
+      "skillStats": {
+        "phishing": -6,
+        "verification": -5
+      },
+      "delayedConsequence": {
+        "id": "simulated_malware_warning_next_day",
+        "delayDays": 1,
+        "time": "09:00",
+        "message": "Afaq, a simulated malware alert triggered after executing the disguised attachment.",
+        "focusChange": -5,
+        "stressChange": 10
+      },
+      "hudMessage": "The attachment triggered a simulated malware and financial incident."
+    }
+  },
+  "debrief": {
+    "speaker": "Haseeb",
+    "safeText": "Good investigation. The recruitment email used an unverified domain and an unexpected archive. Independent verification is safer than trusting an unsolicited offer.",
+    "unsafeText": "This was a fraudulent recruitment message. An unexpected ZIP attachment can contain malware, especially when paired with pressure and a lookalike domain."
+  }
+}

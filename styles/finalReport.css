@@ -1,0 +1,101 @@
+.final-report-overlay {
+  position: fixed;
+  inset: 24px;
+  z-index: 10;
+  display: none;
+  place-items: center;
+}
+
+.final-report-overlay.visible {
+  display: grid;
+}
+
+.final-report-panel {
+  width: min(980px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+
+.final-report-subtitle {
+  margin: 4px 0 0;
+  color: #67d7ff;
+  font-weight: 700;
+}
+
+.final-report-summary,
+.final-report-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.final-report-summary div,
+.final-skill-card,
+.final-report-lists section {
+  padding: 12px;
+  border: 1px solid rgba(103, 215, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.final-report-summary strong {
+  display: block;
+  font-size: 26px;
+}
+
+.final-report-summary span,
+.final-skill-card small {
+  color: #b7c0cf;
+}
+
+.final-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.final-skill-card h4 {
+  margin: 0 0 6px;
+}
+
+.skill-score {
+  margin-bottom: 8px;
+  color: #ffd166;
+  font-weight: 700;
+}
+
+
+/* FIREFLY FINAL SKILL REPORT */
+
+.final-report-overlay {
+  z-index: 1350;
+  background: rgba(3, 9, 19, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.final-report-panel {
+  border: 1px solid rgba(53, 217, 255, 0.37);
+  background: linear-gradient(145deg, #11283d, #081425);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.75),
+    0 0 24px rgba(23, 181, 231, 0.12);
+}
+
+.final-report-panel h2 {
+  color: #80e6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.final-skill-card,
+.final-report-summary div,
+.final-report-lists section {
+  border-color: rgba(70, 194, 229, 0.23);
+  background: rgba(20, 49, 72, 0.34);
+}
+
+.final-skill-card h4 {
+  color: #e6f5ff;
+}

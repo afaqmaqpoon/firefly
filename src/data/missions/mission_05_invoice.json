@@ -1,0 +1,132 @@
+{
+  "id": "mission_05_invoice",
+  "title": "The Urgent Invoice",
+  "skillFocus": "CEO fraud and payment verification",
+  "location": "office",
+  "trigger": "work_pc_email",
+  "requires": ["mission_04_fake_hr"],
+  "briefing": {
+    "speaker": "Work Email",
+    "text": "An urgent invoice email appears to come from Imran. Review the sender, vendor details, and payment process before responding."
+  },
+  "incident": {
+    "type": "email",
+    "from": "imran.ceo@orion-stack.example",
+    "subject": "Urgent invoice payment needed today",
+    "body": "I need this invoice paid immediately. Do not delay this with the normal accounting queue. Handle it now and confirm.",
+    "attachment": "invoice_urgent.pdf",
+    "linkPreview": "internal-payment-review.example"
+  },
+  "evidenceItems": [
+    {
+      "id": "invoice_authority_pressure",
+      "title": "Authority pressure from CEO",
+      "description": "The email relies on Imran's authority to pressure a quick payment."
+    },
+    {
+      "id": "invoice_unusually_urgent",
+      "title": "Payment request is unusually urgent",
+      "description": "The message asks for immediate payment without normal review time."
+    },
+    {
+      "id": "invoice_sender_slightly_different",
+      "title": "Sender address is slightly different",
+      "description": "The sender domain looks close to the company domain but is not the normal address."
+    },
+    {
+      "id": "invoice_vendor_mismatch",
+      "title": "Invoice details do not match vendor records",
+      "description": "The vendor name and account details do not match the known vendor record."
+    },
+    {
+      "id": "invoice_bypasses_accounting",
+      "title": "Request bypasses normal accounting process",
+      "description": "The email asks the player to avoid the usual accounting approval path."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Call Imran through known internal contact method",
+      "type": "safe"
+    },
+    {
+      "id": "partial",
+      "label": "Forward request to accounting for review",
+      "type": "partial"
+    },
+    {
+      "id": "unsafe",
+      "label": "Pay immediately",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "invoice_ceo_fraud_prevented": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "imran": 8,
+        "overallTrust": 5
+      },
+      "skillStats": {
+        "paymentSafety": 10,
+        "verification": 8,
+        "professionalism": 4
+      },
+      "hudMessage": "CEO fraud prevented. You verified through a known contact method."
+    },
+    "partial": {
+      "storyFlags": {
+        "invoice_sent_to_accounting": true
+      },
+      "stressChange": 0,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "overallTrust": 2
+      },
+      "skillStats": {
+        "paymentSafety": 4,
+        "verification": 3
+      },
+      "hudMessage": "Accounting review avoided immediate damage."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "paid_fake_invoice": true
+      },
+      "stressChange": 25,
+      "focusChange": -10,
+      "moneyChange": -250,
+      "reputation": {
+        "imran": -8,
+        "overallTrust": -8
+      },
+      "skillStats": {
+        "paymentSafety": -10,
+        "verification": -6,
+        "professionalism": -5
+      },
+      "delayedConsequence": {
+        "id": "simulated_financial_loss_review",
+        "delayDays": 1,
+        "time": "13:00",
+        "message": "Finance opens a simulated review after the urgent invoice payment.",
+        "focusChange": -5,
+        "stressChange": 12
+      },
+      "hudMessage": "The fake invoice caused a simulated financial loss."
+    }
+  },
+  "debrief": {
+    "speaker": "Imran",
+    "safeText": "Thank you for calling directly. That was not from me, and you prevented a CEO fraud attempt.",
+    "partialText": "Forwarding to accounting helped, but direct verification with a known contact would have been stronger.",
+    "unsafeText": "This is exactly how CEO fraud works. Always verify urgent payment requests through a known internal contact method."
+  }
+}

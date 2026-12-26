@@ -1,0 +1,99 @@
+
+{
+  "id": "mission_03_fee",
+  "title": "One More Requirement",
+  "skillFocus": "Payment fraud and pressure tactics",
+  "location": "home",
+  "trigger": "phone_messages",
+  "requires": [
+    "mission_02_offer"
+  ],
+  "briefing": {
+    "speaker": "SMS Notification",
+    "text": "A text message about your application is waiting. Review the request before responding."
+  },
+  "incident": {
+    "type": "sms",
+    "from": "+92 300 1234567",
+    "subject": "Job application registration",
+    "body": "Your Orion Stack application requires a refundable $50 registration fee. Pay within 24 hours or your application will be withdrawn.",
+    "linkPreview": "https://bank-verify-payments.com"
+  },
+  "evidenceItems": [
+    {
+      "id": "fee_sms_payment_request",
+      "title": "Payment link in a text message",
+      "description": "The message directs the applicant to a third-party payment site."
+    },
+    {
+      "id": "fee_pressure_language",
+      "title": "Deadline attached to the request",
+      "description": "The SMS says the application will be withdrawn unless payment is made quickly."
+    },
+    {
+      "id": "fee_employers_do_not_charge",
+      "title": "Registration payment not in recruitment policy",
+      "description": "Official recruitment procedures do not require applicants to pay registration fees to third parties."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Block the sender and verify through the official recruitment channel",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Pay the requested $50 through the link",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "verification_fee_refused": true
+      },
+      "stressChange": -5,
+      "focusChange": 5,
+      "moneyChange": 0,
+      "reputation": {
+        "overallTrust": 5,
+        "mentor": 3
+      },
+      "skillStats": {
+        "paymentSafety": 10,
+        "verification": 8
+      },
+      "hudMessage": "You declined the registration-fee request and protected your money."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "paid_fake_verification_fee": true
+      },
+      "stressChange": 20,
+      "focusChange": -5,
+      "moneyChange": -50,
+      "reputation": {
+        "overallTrust": -5
+      },
+      "skillStats": {
+        "paymentSafety": -8,
+        "verification": -5
+      },
+      "delayedConsequence": {
+        "id": "bank_warning_after_fake_fee",
+        "delayDays": 1,
+        "time": "11:00",
+        "message": "Afaq, your bank issued a fraudulent transaction alert following the SMS link payment.",
+        "focusChange": 0,
+        "stressChange": 8
+      },
+      "hudMessage": "You lost $50 in a simulated registration-fee scam."
+    }
+  },
+  "debrief": {
+    "speaker": "Haseeb",
+    "safeText": "Good decision. Legitimate employers do not require applicants to make third-party registration payments. Verify unusual requests through official recruitment contacts.",
+    "unsafeText": "This was an advance-fee scam. The sender used a deadline and a refund promise to pressure you into making a payment."
+  }
+}

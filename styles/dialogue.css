@@ -1,0 +1,155 @@
+.dialogue-overlay {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  width: min(640px, 92vw);
+  transition: all 200ms ease;
+}
+
+/* Top Alert mode when PC/Phone UI is open to prevent overlapping buttons */
+.dialogue-overlay.top-alert {
+  top: 76px;
+  bottom: auto;
+  z-index: 150;
+}
+
+.dialogue-panel {
+  padding: 16px 20px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid var(--primary-accent);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.dialogue-header h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialogue-panel p {
+  margin: 0;
+  color: #e2e8f0;
+  line-height: 1.5;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.dialogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dialogue-actions button {
+  flex: 1;
+  min-width: 120px;
+}
+
+.dialogue-overlay.fading-out {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dialogue-overlay {
+  transition: opacity 0.3s ease;
+}
+
+
+/* FIREFLY — SCI-FI DIALOGUE PANELS */
+
+.dialogue-overlay {
+  width: min(660px, 94vw);
+}
+
+.dialogue-overlay.top-alert {
+  top: 20px;
+}
+
+.dialogue-panel {
+  position: relative;
+  padding: 19px 23px;
+  background: linear-gradient(
+    120deg,
+    rgba(16, 42, 62, .98),
+    rgba(7, 19, 34, .98)
+  );
+  border: 1px solid rgba(53, 217, 255, .6);
+  border-radius: 7px;
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, .68),
+    0 0 24px rgba(38, 204, 250, .15);
+}
+
+.dialogue-panel::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 6px;
+  left: 6px;
+  width: 25px;
+  height: 25px;
+  border-top: 2px solid #36d9ff;
+  border-left: 2px solid #36d9ff;
+}
+
+.dialogue-header h2 {
+  padding-left: 14px;
+  color: #86eaff;
+  font: 800 13px Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.dialogue-panel p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e0f1ff;
+}
+
+.dialogue-actions {
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.dialogue-actions button {
+  flex: 0 1 auto;
+  min-width: 125px;
+  padding: 10px 17px;
+  border-radius: 4px;
+  border-color: rgba(63, 190, 230, .45);
+}
+
+.dialogue-actions button.primary {
+  background: #155878;
+  border-color: #4bdcff;
+}
+
+/* Compact dialogue for Home and Office doors */
+
+.dialogue-overlay.dialogue-travel {
+  width: min(330px, 92vw);
+}
+
+.dialogue-overlay.dialogue-travel .dialogue-panel {
+  padding: 12px 14px;
+}
+
+.dialogue-overlay.dialogue-travel .dialogue-actions {
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dialogue-overlay.dialogue-travel .dialogue-actions button {
+  min-width: 0;
+  font-size: 12px;
+  padding: 8px 10px;
+}

@@ -1,0 +1,112 @@
+
+{
+  "id": "mission_10_tailgate",
+  "title": "At the Entrance",
+  "skillFocus": "Physical security and social engineering",
+  "location": "office",
+  "trigger": "office_entrance",
+  "requires": [
+    "mission_09_vishing"
+  ],
+  "briefing": {
+    "speaker": "Office Entrance",
+    "text": "Someone needs assistance near the office entrance. Decide how to respond."
+  },
+  "incident": {
+    "type": "physical",
+    "from": "Delivery person",
+    "subject": "Door access request",
+    "body": "Can you hold the door? My hands are full and I need to get upstairs quickly."
+  },
+  "evidenceItems": [
+    {
+      "id": "tailgate_no_badge",
+      "title": "Person has no visible badge",
+      "description": "The delivery person does not display an employee, visitor, or contractor badge."
+    },
+    {
+      "id": "tailgate_bypass_access_control",
+      "title": "They are asking to bypass access control",
+      "description": "Holding the door would skip the normal entry process."
+    },
+    {
+      "id": "tailgate_poster_warning",
+      "title": "Entrance poster warns against tailgating",
+      "description": "The entrance poster reminds staff not to let unknown people follow them in."
+    },
+    {
+      "id": "tailgate_reception_available",
+      "title": "Reception/intercom process is available",
+      "description": "The delivery can be handled through reception or intercom without bypassing access control."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Politely direct person to intercom or reception",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Hold door open",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "tailgate_security_test_passed": true,
+        "promoted_junior_security_analyst": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "imran": 8,
+        "itSecurity": 6,
+        "overallTrust": 10
+      },
+      "skillStats": {
+        "physicalSecurity": 10,
+        "professionalism": 6,
+        "verification": 5
+      },
+      "hudMessage": "Security test passed. You protected the entrance process."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "tailgate_allowed": true
+      },
+      "stressChange": 25,
+      "focusChange": -10,
+      "moneyChange": 0,
+      "reputation": {
+        "imran": -5,
+        "itSecurity": -6,
+        "overallTrust": -8
+      },
+      "skillStats": {
+        "physicalSecurity": -10,
+        "professionalism": -4
+      },
+      "delayedConsequence": {
+        "id": "simulated_laptop_theft_tailgate",
+        "delayDays": 1,
+        "time": "16:00",
+        "message": "A simulated laptop theft review appears after the tailgating incident.",
+        "focusChange": -5,
+        "stressChange": 12
+      },
+      "hudMessage": "Holding the door created a simulated physical security incident."
+    }
+  },
+  "debrief": {
+    "speaker": "Management",
+    "safeText": "Excellent work. You handled the social pressure politely and protected access control.",
+    "unsafeText": "Management explains that kindness still needs process. Direct unknown visitors to reception or intercom."
+  },
+  "ending": {
+    "speaker": "Imran",
+    "text": "Chapter 1 complete. Review your security assessment to see how your choices affected the outcome."
+  }
+}

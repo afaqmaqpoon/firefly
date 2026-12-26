@@ -1,0 +1,132 @@
+.library-overlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+}
+
+.library-panel {
+  width: min(760px, calc(100vw - 48px));
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+}
+
+.library-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 14px;
+}
+
+.library-topic-list,
+.library-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.library-reader p,
+.library-reader li {
+  color: #dce4f2;
+  line-height: 1.45;
+}
+
+.library-quiz {
+  display: grid;
+  gap: 10px;
+}
+
+.library-quiz fieldset {
+  border: 1px solid rgba(103, 215, 255, 0.18);
+  border-radius: 6px;
+}
+
+.library-quiz label {
+  display: block;
+  margin: 6px 0;
+  color: #dce4f2;
+}
+
+.library-feedback {
+  padding: 8px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 209, 102, 0.08);
+}
+
+
+/* FIREFLY LIBRARY - CYAN TERMINAL */
+
+.library-overlay {
+  z-index: 125;
+}
+
+.library-panel {
+  width: min(940px, calc(100vw - 32px));
+  max-height: min(720px, calc(100vh - 40px));
+  overflow: auto;
+
+  border: 1px solid rgba(53, 217, 255, 0.37);
+  border-radius: 10px;
+
+  background: linear-gradient(
+    150deg, #11263a, #0b182a
+  );
+
+  box-shadow:
+    0 22px 70px rgba(0, 0, 0, 0.75),
+    0 0 22px rgba(32, 194, 236, 0.12);
+}
+
+.library-layout {
+  grid-template-columns: minmax(205px, 250px) minmax(0, 1fr);
+  gap: 19px;
+}
+
+.library-topic-list button {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  min-height: 48px;
+  border: 1px solid rgba(75, 181, 213, 0.20);
+}
+
+.library-topic-list button.is-active {
+  color: #effbff;
+  border-color: #35d9ff;
+  background: rgba(14, 165, 233, 0.16);
+  box-shadow: inset 3px 0 #36d7f9;
+}
+
+.library-topic-number {
+  color: #43d9ff;
+  font: 700 11px Consolas, monospace;
+  flex: 0 0 21px;
+}
+
+.library-reader {
+  min-width: 0;
+  padding: 17px 20px;
+  border-radius: 10px;
+  background: rgba(5, 17, 32, 0.55);
+}
+
+.library-reader h3,
+.library-reader h4 {
+  color: #94eaff;
+}
+
+.library-reader p,
+.library-reader li {
+  line-height: 1.75;
+}
+
+@media (max-width: 700px) {
+  .library-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .library-topic-list {
+    max-height: 190px;
+    overflow: auto;
+  }
+}

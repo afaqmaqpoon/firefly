@@ -1,0 +1,102 @@
+{
+  "id": "mission_09_vishing",
+  "title": "The IT Vishing Call",
+  "skillFocus": "Voice phishing and callback discipline",
+  "location": "office",
+  "trigger": "office_phone_call",
+  "requires": ["mission_08_vendor_switch"],
+  "briefing": {
+    "speaker": "Office Phone",
+    "text": "An incoming call claims to be from IT and asks for your password to fix an urgent account issue."
+  },
+  "incident": {
+    "type": "call",
+    "from": "Unknown caller claiming IT",
+    "subject": "Urgent account issue",
+    "body": "This is IT. Your account is causing errors. Tell me your password now so I can repair it before your access is disabled."
+  },
+  "evidenceItems": [
+    {
+      "id": "vishing_asks_password",
+      "title": "Caller asks for password",
+      "description": "IT should never ask users to reveal passwords."
+    },
+    {
+      "id": "vishing_urgency",
+      "title": "Caller creates urgency",
+      "description": "The caller pressures immediate action to avoid careful verification."
+    },
+    {
+      "id": "vishing_caller_id_mismatch",
+      "title": "Caller ID does not match internal directory",
+      "description": "The caller information does not match official internal IT contacts."
+    },
+    {
+      "id": "vishing_it_never_asks_passwords",
+      "title": "Company memo says IT never asks for passwords",
+      "description": "A recent memo explains that IT staff will never request passwords."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Hang up and call IT back through official internal directory",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Provide password",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "vishing_callback_verified": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "itSecurity": 8,
+        "overallTrust": 5
+      },
+      "skillStats": {
+        "vishing": 10,
+        "verification": 8
+      },
+      "hudMessage": "Callback discipline stopped the vishing attempt."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "provided_password_to_vishing_caller": true,
+        "account_lockout_flag": true
+      },
+      "stressChange": 25,
+      "focusChange": -10,
+      "moneyChange": 0,
+      "reputation": {
+        "itSecurity": -8,
+        "overallTrust": -7
+      },
+      "skillStats": {
+        "vishing": -10,
+        "verification": -8
+      },
+      "delayedConsequence": {
+        "id": "simulated_malware_spread_after_vishing",
+        "delayDays": 1,
+        "time": "11:30",
+        "message": "A simulated malware spread warning appears after the vishing password disclosure.",
+        "focusChange": -10,
+        "stressChange": 15
+      },
+      "hudMessage": "Providing the password created an account lockout risk."
+    }
+  },
+  "debrief": {
+    "speaker": "Security Team",
+    "safeText": "Good callback discipline. IT confirms they did not call you, and the team receives a warning about voice phishing.",
+    "unsafeText": "Security explains that password requests over the phone are a major warning sign. The team receives a vishing warning."
+  }
+}

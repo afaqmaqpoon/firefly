@@ -1,0 +1,106 @@
+{
+  "id": "mission_07_secure_send",
+  "title": "The Secure File Send",
+  "skillFocus": "Encryption, key separation, and sensitive file protection",
+  "location": "office",
+  "trigger": "work_pc_internal_chat",
+  "requires": ["mission_06_usb"],
+  "briefing": {
+    "speaker": "Internal Chat",
+    "text": "Bilal asks for a confidential client file quickly. Decide how to send it without exposing the password."
+  },
+  "incident": {
+    "type": "chat",
+    "from": "Bilal",
+    "subject": "Client file request",
+    "body": "Can you send me the client file quickly? If it has a password, include that too so I can open it right away.",
+    "attachment": "client_summary_confidential.pdf"
+  },
+  "evidenceItems": [
+    {
+      "id": "secure_file_confidential",
+      "title": "File is marked confidential",
+      "description": "The requested file is labeled confidential and needs careful handling."
+    },
+    {
+      "id": "secure_policy_key_separation",
+      "title": "Policy says password must not be sent with file",
+      "description": "The password should be sent through a separate channel."
+    },
+    {
+      "id": "secure_bilal_asks_quickly",
+      "title": "Bilal asks quickly",
+      "description": "The quick request creates time pressure, but policy still applies."
+    },
+    {
+      "id": "secure_tool_available",
+      "title": "Secure send tool is available",
+      "description": "The Work PC has a secure send option for protected files."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Send encrypted file through secure tool and phone password separately",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Send file and password together in same email",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "secure_file_sent_correctly": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "bilal": 5,
+        "uzma": 4,
+        "overallTrust": 5
+      },
+      "skillStats": {
+        "dataProtection": 10,
+        "professionalism": 5,
+        "verification": 4
+      },
+      "hudMessage": "Sensitive file handled securely."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "sent_file_and_password_together": true,
+        "simulated_data_leak_flag": true
+      },
+      "stressChange": 20,
+      "focusChange": -10,
+      "moneyChange": 0,
+      "reputation": {
+        "bilal": -3,
+        "uzma": -6,
+        "overallTrust": -6
+      },
+      "skillStats": {
+        "dataProtection": -10,
+        "professionalism": -5
+      },
+      "delayedConsequence": {
+        "id": "secure_send_retraining",
+        "delayDays": 1,
+        "time": "14:00",
+        "message": "Manager schedules retraining after file and password were sent together.",
+        "focusChange": -5,
+        "stressChange": 10
+      },
+      "hudMessage": "Sending the file and password together created a simulated data leak risk."
+    }
+  },
+  "debrief": {
+    "speaker": "Manager",
+    "safeText": "Well handled. You protected the client file and kept the password separate, which is exactly what the policy expects.",
+    "unsafeText": "That handling was unsafe. File and password together remove the protection and can create a data leak if the email is forwarded or exposed."
+  }
+}

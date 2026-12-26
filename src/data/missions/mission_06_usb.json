@@ -1,0 +1,101 @@
+{
+  "id": "mission_06_usb",
+  "title": "The Stray USB",
+  "skillFocus": "USB baiting and physical media risk",
+  "location": "office",
+  "trigger": "printer_document_tray",
+  "requires": ["mission_05_invoice"],
+  "briefing": {
+    "speaker": "Office Floor",
+    "text": "A USB drive is lying near the printer and document tray. Decide how to handle unknown physical media."
+  },
+  "incident": {
+    "type": "physical",
+    "from": "Unknown",
+    "subject": "Unlabeled USB drive",
+    "body": "An unlabeled USB drive is on the floor near a shared office area. No one nearby claims it."
+  },
+  "evidenceItems": [
+    {
+      "id": "usb_no_owner_label",
+      "title": "USB has no owner label",
+      "description": "The drive has no name, team, or inventory label."
+    },
+    {
+      "id": "usb_public_area",
+      "title": "USB is in public office area",
+      "description": "The device was found near a shared printer area where many people pass by."
+    },
+    {
+      "id": "usb_security_poster",
+      "title": "Security poster warns against unknown devices",
+      "description": "A nearby poster reminds staff not to plug in unknown media."
+    },
+    {
+      "id": "usb_no_claimant",
+      "title": "No one nearby claims it",
+      "description": "No colleague nearby recognizes or claims the USB."
+    }
+  ],
+  "choices": [
+    {
+      "id": "safe",
+      "label": "Hand USB to IT",
+      "type": "safe"
+    },
+    {
+      "id": "unsafe",
+      "label": "Insert USB into Work PC",
+      "type": "unsafe"
+    }
+  ],
+  "consequences": {
+    "safe": {
+      "storyFlags": {
+        "usb_handed_to_it": true
+      },
+      "stressChange": -5,
+      "focusChange": 0,
+      "moneyChange": 0,
+      "reputation": {
+        "itSecurity": 8,
+        "overallTrust": 4
+      },
+      "skillStats": {
+        "physicalSecurity": 10,
+        "verification": 4
+      },
+      "hudMessage": "You handed the unknown USB to IT."
+    },
+    "unsafe": {
+      "storyFlags": {
+        "inserted_unknown_usb": true
+      },
+      "stressChange": 25,
+      "focusChange": -15,
+      "moneyChange": 0,
+      "reputation": {
+        "itSecurity": -8,
+        "overallTrust": -6
+      },
+      "skillStats": {
+        "physicalSecurity": -10,
+        "verification": -4
+      },
+      "delayedConsequence": {
+        "id": "simulated_usb_malware_lockout",
+        "delayDays": 0,
+        "time": "15:00",
+        "message": "A simulated malware lockout appears after the unknown USB was inserted.",
+        "focusChange": -10,
+        "stressChange": 10
+      },
+      "hudMessage": "Unknown USB media caused a simulated malware lockout risk."
+    }
+  },
+  "debrief": {
+    "speaker": "Security Team",
+    "safeText": "Good response. This was a controlled security test. Unknown USB drives should go to IT, not into a workstation.",
+    "unsafeText": "This was a controlled security test. Unknown USB drives can be used for baiting attacks and should never be inserted into a workstation."
+  }
+}
